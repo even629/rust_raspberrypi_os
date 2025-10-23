@@ -1,0 +1,26 @@
+[package]
+name = "rust_raspberrypi_os"
+version = "0.1.0"
+edition = "2024"
+authors = ["zhaohang zhaohang15639535703@proton.me"]
+
+[[bin]]
+name = "kernel"
+path = "src/main.rs"
+
+[profile.release]
+# Link Time Optimization 链接时优化
+# 让编译出来的程序更小更快
+lto = true
+# panic = "abort"
+
+
+[features]
+default = ["bsp_raspi4b"]
+bsp_raspi3b = []
+bsp_raspi4b = []
+
+[dependencies]
+aarch64-cpu = { version = "11.1.0" }
+
+
