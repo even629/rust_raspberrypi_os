@@ -38,7 +38,7 @@ SECTIONS
                                                /*   | stack       */
         . += __rpi_phys_binary_load_addr;      /*   | growth      */
                                                /*   | direction   */
-        __boot_core_stack_end_exclusive = .; /*   |             */
+        __boot_core_stack_end_exclusive = .;   /*   |             */
     } :segment_boot_core_stack
 
 

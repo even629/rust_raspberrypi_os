@@ -1,13 +1,21 @@
 use crate::bsp;
 
 pub mod interface {
+    use core::fmt;
 
-    // `core::fmt::Write` is exactly what we need for now. Re-export it here because
-    // implementing `console::Write` gives a better hint to the reader about the
-    // intention.
-    pub use core::fmt::Write;
+    pub trait Write {
+        fn write_fmt(&self, args: fmt::Arguments) -> fmt::Result;
+    }
+
+    pub trait Statistics {
+        fn chars_written(&self) -> usize {
+            0
+        }
+    }
+    // trait alias
+    pub trait All: Write + Statistics {}
 }
 
-pub fn console() -> impl interface::Write {
+pub fn console() -> &'static dyn interface::All {
     bsp::console::console()
 }

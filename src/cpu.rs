@@ -3,3 +3,5 @@
 mod arch_cpu;
 
 mod boot;
+
+pub use arch_cpu::wait_forever;
