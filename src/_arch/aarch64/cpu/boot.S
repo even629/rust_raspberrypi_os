@@ -1,15 +1,15 @@
 .section .text._start
 
 
-_start:	
-	mrs	x0, mpidr_el1
+_start:
+	      mrs	x0, mpidr_el1
         // Check processor id
         // CONST_CORE_ID_MASK provided by _arch/aarch64/cpu/boot.rs
-	and	x0, x0, {CONST_CORE_ID_MASK}
+        and	x0, x0, {CONST_CORE_ID_MASK}
         // BOOT_CORE_ID provided by bsp/raspberrypi/cpu.rs
         // it is linked in .text._start_argument
         ldr     x1, BOOT_CORE_ID
-	cmp	x0, x1		    
+        cmp	x0, x1
         // Hang for all non-primary CPU
         b.ne       proc_hang
 
@@ -39,8 +39,3 @@ proc_hang:
 1:
 	wfe
 	b 1b
-
-
-
-
-

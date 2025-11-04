@@ -1,0 +1,3 @@
+[cargo]
+features = ["bsp_raspi4b"]
+target = "aarch64-unknown-none-softfloat"

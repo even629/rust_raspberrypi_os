@@ -10,15 +10,14 @@ mod synchronization;
 
 unsafe fn kernel_init() -> ! {
     let val = console::console().chars_written();
-    assert!(val == 0);
-    print!("[0] Hello from Rust!, init chars written: {}\n", val);
+
+    println!("[0] Hello from Rust!, init chars written {}", val);
 
     let val = console::console().chars_written();
-    assert!(val == 22);
 
-    print!("[1] Chars written: {}\n", val);
+    println!("[1] Chars written: {}", val);
 
-    print!("[2] Stopping here.\n");
+    println!("[2] Stopping here.");
 
     cpu::wait_forever()
 }

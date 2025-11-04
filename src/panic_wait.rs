@@ -16,6 +16,8 @@ fn panic_prevent_reenter() {
     cpu::wait_forever()
 }
 
+
+#[cfg(not(test))]
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     // Protect against panic infinite loops if any of the following code panics itself.

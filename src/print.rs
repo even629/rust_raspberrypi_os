@@ -13,13 +13,15 @@ macro_rules! print {
     ($($arg:tt)*) => ($crate::print::_print(format_args!($($arg)*)));
 }
 
-// #[macro_export]
-// #[allow_internal_unstable(format_args_nl)]
-// macro_rules! println {
-//     () => {
-//         $crate::print!("\n")
-//     };
-//     ($($arg:tt)*) => {{
-//         $crate::print::_print($crate::format_args_nl!($($arg)*));
-//     }};
-// }
+#[macro_export]
+macro_rules! println {
+    () => {
+        $crate::print!("\n")
+    };
+    ($fmt:expr) => {
+        $crate::print!(concat!($fmt, "\n"))
+    };
+    ($fmt:expr, $($arg:tt)*) => {
+        $crate::print!(concat!($fmt, "\n"), $($arg)*)
+    };
+}

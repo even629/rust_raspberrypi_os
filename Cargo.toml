@@ -14,6 +14,11 @@ path = "src/main.rs"
 lto = true
 # panic = "abort"
 
+[profile.dev]
+debug = true
+split-debuginfo = "unpacked"
+overflow-checks = true
+
 
 [features]
 default = ["bsp_raspi4b"]

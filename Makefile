@@ -18,7 +18,7 @@ KERNEL_ELF_RELEASE = target/$(TARGET)/release/kernel
 KERNEL_ELF_DEBUG   = target/$(TARGET)/debug/kernel
 
 LD_SCRIPT = src/bsp/raspberrypi/kernel.ld
-FEATURES = --features bsp_$(BSP)
+FEATURES = bsp_$(BSP)
 
 RUSTFLAGS=-C link-arg=--script=$(LD_SCRIPT) -C target-cpu=$(CPU)
 RUSTFLAGS_DEBUG = $(RUSTFLAGS) -C debuginfo=2 -C opt-level=0
@@ -26,7 +26,7 @@ RUSTFLAGS_DEBUG = $(RUSTFLAGS) -C debuginfo=2 -C opt-level=0
 LD_SCRIPT_PATH = $(shell pwd)/src/bsp/raspberrypi
 export LD_SCRIPT_PATH
 
-.PHONY: all clean qemu debug qemu-debug
+.PHONY: clean qemu debug qemu-debug gdb
 
 # -----------------------
 # 默认构建 release
@@ -35,7 +35,7 @@ all: clean $(KERNEL_BIN_RELEASE)
 # -----------------------
 # Release 构建
 $(KERNEL_ELF_RELEASE):
-	@RUSTFLAGS="$(RUSTFLAGS)" cargo build --release --target $(TARGET) $(FEATURES)
+	@RUSTFLAGS="$(RUSTFLAGS)" cargo build --release --target $(TARGET) --features $(FEATURES)
 
 
 $(KERNEL_BIN_RELEASE): $(KERNEL_ELF_RELEASE)
@@ -44,8 +44,7 @@ $(KERNEL_BIN_RELEASE): $(KERNEL_ELF_RELEASE)
 # -----------------------
 # Debug 构建 (带调试信息，禁止优化)
 $(KERNEL_ELF_DEBUG):
-	@RUSTFLAGS="$(RUSTFLAGS_DEBUG) -C debuginfo=2 -C opt-level=0" \
-	cargo build --target $(TARGET) $(FEATURES)
+	@RUSTFLAGS="$(RUSTFLAGS_DEBUG)" cargo build --target $(TARGET) --features $(FEATURES) --profile dev
 
 $(KERNEL_BIN_DEBUG): $(KERNEL_ELF_DEBUG)
 	rust-objcopy -O binary $(KERNEL_ELF_DEBUG) $(KERNEL_BIN_DEBUG)
@@ -59,17 +58,16 @@ qemu-asm: $(KERNEL_BIN_RELEASE)
 	qemu-system-aarch64 -M $(QEMU_MACHINE) -cpu $(CPU) -kernel $(KERNEL_BIN_RELEASE) -display none -d in_asm
 
 # QEMU + GDB 调试
-# qemu-debug: $(KERNEL_BIN_DEBUG)
-# 	qemu-system-aarch64 -M $(QEMU_MACHINE) -cpu $(CPU) -kernel $(KERNEL_BIN_DEBUG) -display none -serial stdio -s -S
+qemu-debug: $(KERNEL_BIN_DEBUG)
+	qemu-system-aarch64 -M $(QEMU_MACHINE) -cpu $(CPU) -kernel $(KERNEL_BIN_DEBUG) -display none -serial stdio -s -S
 
 
-# gdb: $(KERNEL_BIN_DEBUG)
-# 	gdb -ex "file $(KERNEL_ELF_DEBUG)" -ex "target remote localhost:1234"
+gdb: $(KERNEL_BIN_DEBUG)
+	rust-gdb -ex "file $(KERNEL_ELF_DEBUG)" -ex "target remote localhost:1234"
 
 # Clean
 clean:
-	cargo clean
-	rm -f $(KERNEL_BIN_RELEASE) $(KERNEL_BIN_DEBUG)
+	cargo clean && rm -f $(KERNEL_BIN_RELEASE) $(KERNEL_BIN_DEBUG)
 
 # -----------------------
 # readelf 查看 ELF 信息

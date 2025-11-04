@@ -28,7 +28,7 @@ PHDRS
 
 SECTIONS
 {
-    . =  __rpi_phys_binary_load_addr;
+    . =  __rpi_phys_dram_start_addr;
 
     /* 定义启动核的栈,从0x80000向前增长*/
     /* NOLOAD 表示这段不会写进 binary，而是在运行时使用 */
