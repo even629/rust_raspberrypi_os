@@ -3,6 +3,7 @@
 // Copyright (c) 2018-2023 Andre Richter <andre.o.richter@gmail.com>
 
 //! Conditional reexporting of Board Support Packages.
+mod device_driver;
 
 #[cfg(any(feature = "bsp_raspi3b", feature = "bsp_raspi4b"))]
 mod raspberrypi;

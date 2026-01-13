@@ -4,11 +4,18 @@
 mod bsp;
 mod console;
 mod cpu;
+mod driver;
 mod panic_wait;
 mod print;
 mod synchronization;
 
 unsafe fn kernel_init() -> ! {
+    // driver init
+    
+    kernel_main();
+}
+
+fn kernel_main() ->!{
     let val = console::console().chars_written();
 
     println!("[0] Hello from Rust!, init chars written {}", val);
@@ -19,5 +26,5 @@ unsafe fn kernel_init() -> ! {
 
     println!("[2] Stopping here.");
 
-    cpu::wait_forever()
+    cpu::wait_forever();
 }

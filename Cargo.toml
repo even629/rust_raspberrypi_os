@@ -27,5 +27,3 @@ bsp_raspi4b = []
 
 [dependencies]
 aarch64-cpu = { version = "11.1.0" }
-
-

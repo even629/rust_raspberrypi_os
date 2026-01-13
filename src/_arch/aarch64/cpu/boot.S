@@ -2,7 +2,7 @@
 
 
 _start:
-	      mrs	x0, mpidr_el1
+	    mrs	x0, mpidr_el1
         // Check processor id
         // CONST_CORE_ID_MASK provided by _arch/aarch64/cpu/boot.rs
         and	x0, x0, {CONST_CORE_ID_MASK}
